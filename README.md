@@ -1,27 +1,35 @@
-### Interactive Circuit Analysis Learning Platform for NTU EEE Students
-Impulse is a gamified, web-based educational tool designed to help Electrical & Electronic Engineering students master the complexities of circuit analysis. By moving away from static textbooks, Impulse provides a dynamic environment where students can test their knowledge of nodal analysis, mesh analysis, and complex circuit theorems in real-time.
+# Impulse
 
-#### 🚀 Key Features
-##### 1. Interactive Learning Dashboard
-A centralized hub where students can select from 8 core EEE modules, including:
-- Fundamentals & Theorems
-- Energy Storage Elements
-- Transient & Steady-State
-- Ideal Op-Amps
-- Laplace Transforms
-- Network Functions
-- DC vs. AC
-- Three-Phase Circuits
-<img width="3307" height="1273" alt="image" src="https://github.com/user-attachments/assets/f874cd9d-ce87-4a13-a15a-afc4674b171b" />
+An interactive quiz application for Electrical Engineering students, focusing on circuit analysis, theorems, and three-phase power systems.
 
-##### 2. Adaptive Question Engine
-Dynamic problem-solving interface that presents circuit diagrams and multi-step calculation challenges. It supports complex mathematical notation (LaTeX) to ensure academic rigor.
-<img width="928" height="1029" alt="image" src="https://github.com/user-attachments/assets/b676c122-a542-4905-b213-6d6c3fc5cd3a" />
+## 🚀 How to Run
 
-##### 3. Comprehensive Module Review
-A feedback-driven "post-game" analysis. If a student fails a module, the system provides detailed, step-by-step explanations for the correct answers, helping to bridge knowledge gaps immediately.
-<img width="1210" height="1228" alt="image" src="https://github.com/user-attachments/assets/8d8b9aaa-1a1e-4504-ac21-81ff71c6eed3" />
+Because this application loads data from external files (CSV, SVG), it **cannot** be run just by opening the `index.html` file in a browser due to security restrictions (CORS).
 
-##### 4. Personal Proficiency Radar
-A data-driven visualization tool (Radar Chart) that tracks a user's XP and time spent across different topics. This allows students to identify their weak points at a glance and focus their revision effectively.
-<img width="1305" height="1048" alt="image" src="https://github.com/user-attachments/assets/b673e4fc-9d52-45fb-af53-2abbe27db2cb" />
+**You must use a Local Web Server.**
+
+### Recommended Method (VS Code)
+1.  Install [Visual Studio Code](https://code.visualstudio.com/).
+2.  Install the **"Live Server"** extension by Ritwick Dey.
+3.  Open this project folder in VS Code.
+4.  Right-click `index.html` and select **"Open with Live Server"**.
+
+## 📂 Project Structure
+
+-   `index.html`: Main entry point.
+-   `questions/`:
+    -   `QuestionBank.csv`: Source of truth for all static questions.
+-   `js/`: Application logic.
+    -   `app.js`: Main controller.
+    -   `services/`: Data handling and unique question generation.
+        -   `DataService.js`: Loads CSV and manages question fetching.
+        -   `ThreePhaseCircuitGenerator.js`: Generates dynamic circuit diagrams.
+    -   `components/`: UI components.
+        -   `Home.js`: Menu and topic selection.
+        -   `Quiz.js`: Quiz interface, adaptive logic, and review screen.
+
+## 🌟 Features
+
+-   **Dynamic Questions**: Generates infinite unique circuit problems for Topic 8.
+-   **Adaptive Difficulty**: Switches between Theory and Circuit modes based on user performance.
+-   **Review System**: Detailed breakdown of incorrect answers at the end of each session.
